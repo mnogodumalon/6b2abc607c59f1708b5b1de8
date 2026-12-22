@@ -29,6 +29,10 @@ const FilesPage = lazy(() => import('@/pages/WorkbenchPage').then(m => ({ defaul
 const PublicPagesPage = lazy(() => import('@/pages/WorkbenchPage').then(m => ({ default: m.PublicPagesPage })));
 const FlowsPage = lazy(() => import('@/pages/WorkbenchPage').then(m => ({ default: m.FlowsPage })));
 // <custom:imports>
+const IntentImageErfassenPage = lazy(() => import('@/pages/intents/ImageErfassenPage'));
+import { DashboardSkeleton } from '@/components/DashboardStates';
+const IntentEinsatzAnlegenPage = lazy(() => import('@/pages/intents/EinsatzAnlegenPage'));
+const IntentImagePruefenPage = lazy(() => import('@/pages/intents/ImagePruefenPage'));
 // </custom:imports>
 
 // Lazy: public pages live outside <Layout> and only load on /#/public/:slug —
@@ -145,6 +149,9 @@ export default function App() {
                 <Route path="ablaeufe/:slug" element={<FlowsPage />} />
                 <Route path="ablaeufe/:slug/:tab" element={<FlowsPage />} />
                 {/* <custom:routes> */}
+                <Route path="intents/image-erfassen" element={<Suspense fallback={<DashboardSkeleton />}><IntentImageErfassenPage /></Suspense>} />
+                <Route path="intents/einsatz-anlegen" element={<Suspense fallback={<DashboardSkeleton />}><IntentEinsatzAnlegenPage /></Suspense>} />
+                <Route path="intents/image-pruefen" element={<Suspense fallback={<DashboardSkeleton />}><IntentImagePruefenPage /></Suspense>} />
                 {/* </custom:routes> */}
                 {/* An unknown hash (a bookmark from before a rebuild renamed the
                     flows, a mistyped link) must not be a blank page. */}

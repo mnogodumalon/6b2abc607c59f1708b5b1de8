@@ -33,6 +33,9 @@ export type MessageFieldKey<E extends EntityKey> = E extends keyof MessageFields
 
 export const REQUIRED_MESSAGES: { [E in EntityKey]?: Partial<Record<MessageFieldKey<E>, string>> } = {
   // <custom:messages>
+  registries: { registry_name: "Bitte den Namen der Registry eingeben.", registry_typ: "Bitte den Registry-Typ wählen." },
+  images: { image_name: "Bitte den Image-Namen eingeben.", tag: "Bitte den Tag bzw. die Version eingeben.", status: "Bitte einen Status wählen." },
+  einsaetze: { image: "Bitte ein Image auswählen.", umgebung: "Bitte die Umgebung wählen.", deployment_status: "Bitte einen Status wählen." },
   // </custom:messages>
 };
 

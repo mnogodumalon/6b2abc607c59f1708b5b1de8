@@ -20,6 +20,7 @@
 import type { ComponentType } from 'react';
 
 // <custom:intent-imports>
+import { IconBrandDocker, IconRocket, IconShieldCheck } from '@tabler/icons-react';
 // </custom:intent-imports>
 
 export interface IntentLink {
@@ -42,6 +43,9 @@ export interface IntentLink {
 
 export const INTENTS: IntentLink[] = [
   // <custom:intents>
+  { path: '/intents/image-erfassen', label: { de: 'Image erfassen', en: 'Add image' }, icon: IconBrandDocker, description: 'Ein neues Image mit Registry, Tag und Sicherheitsstatus anlegen.' },
+  { path: '/intents/einsatz-anlegen', label: { de: 'Einsatz anlegen', en: 'Create deployment' }, icon: IconRocket, description: 'Festhalten, wo ein aktives Image in welcher Umgebung läuft, und den Pull des Images vermerken.' },
+  { path: '/intents/image-pruefen', label: { de: 'Image prüfen und einstufen', en: 'Review image' }, icon: IconShieldCheck, description: 'Ein Image nach Sicherheitsprüfung einstufen und bei Bedarf als veraltet markieren.' },
   // </custom:intents>
 ];
 
@@ -52,7 +56,7 @@ export const INTENTS: IntentLink[] = [
  * purpose — a scaffold update resets it to false (self-healing if Phase 2
  * never ran).
  */
-export const INTENTS_PENDING = true;
+export const INTENTS_PENDING = false;
 
 /**
  * When the Phase-1 bundle was deployed (ISO, set by the service together with
