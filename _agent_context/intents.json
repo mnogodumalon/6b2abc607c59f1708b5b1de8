@@ -1,0 +1,57 @@
+{
+  "version": 1,
+  "flows": [
+    {
+      "path": "/intents/image-erfassen",
+      "label": "Image erfassen",
+      "description": "Ein neues Image mit Registry, Tag und Sicherheitsstatus anlegen.",
+      "file": "src/pages/intents/ImageErfassenPage.tsx",
+      "summary": "/**\n * Image erfassen — 3-Schritt-Wizard mit Prüfen.\n * Steps: 1) Registry wählen → 2) Name, Tag und Digest → 3) Architektur, Größe, Verantwortlicher → Prüfen & anlegen.\n * Reads: registries. Writes: images (status = aktiv, sicherheitsstatus = nicht_geprueft vom Ablauf gesetzt).\n * Composes: IntentWizardShell, EntitySelectStep, Bound, StepNav, SummaryStep, SuccessStep.\n */",
+      "components": [
+        "Bound",
+        "EntitySelectStep",
+        "IntentWizardShell",
+        "StepNav",
+        "SuccessStep",
+        "SummaryStep",
+        "WizardStep"
+      ],
+      "writes": []
+    },
+    {
+      "path": "/intents/einsatz-anlegen",
+      "label": "Einsatz anlegen",
+      "description": "Festhalten, wo ein aktives Image in welcher Umgebung läuft, und den Pull des Images vermerken.",
+      "file": "src/pages/intents/EinsatzAnlegenPage.tsx",
+      "summary": "/**\n * Einsatz anlegen — 4-Schritt-Wizard.\n * Steps: 1) Aktives Image wählen → 2) Umgebung, Server, Container, Port-Mapping → 3) Zeitpunkt & Verantwortlicher → 4) Prüfen & anlegen.\n * Reads: images. Writes: einsaetze (create), images (letzter_pull).\n * Composes: IntentWizardShell, EntitySelectStep, Bound, StepNav, SummaryStep, SuccessStep.\n */",
+      "components": [
+        "Bound",
+        "EntitySelectStep",
+        "IntentWizardShell",
+        "StepNav",
+        "SuccessStep",
+        "SummaryStep",
+        "WizardStep"
+      ],
+      "writes": []
+    },
+    {
+      "path": "/intents/image-pruefen",
+      "label": "Image prüfen und einstufen",
+      "description": "Ein Image nach Sicherheitsprüfung einstufen und bei Bedarf als veraltet markieren.",
+      "file": "src/pages/intents/ImagePruefenPage.tsx",
+      "summary": "/**\n * Image prüfen und einstufen — 4-Schritt-Wizard.\n * Steps: 1) Image wählen → 2) Sicherheitsstatus und Status setzen → 3) Bemerkung ergänzen → 4) Prüfen & speichern.\n * Reads: images. Writes: images (updateImagesEntry via flow.submit; optional „als veraltet markieren“).\n * Composes: IntentWizardShell, EntitySelectStep, Bound, StepNav, SummaryStep, SuccessStep.\n */",
+      "components": [
+        "Bound",
+        "EntitySelectStep",
+        "IntentWizardShell",
+        "StepNav",
+        "SuccessStep",
+        "SummaryStep",
+        "WizardStep"
+      ],
+      "writes": []
+    }
+  ],
+  "unregistered_pages": []
+}

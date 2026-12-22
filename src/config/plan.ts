@@ -37,10 +37,6 @@ export const PLAN_SUMMARY = "Du bekommst eine App, in der du deine Docker-Images
  *  names ONE record, so it reads the singular (J-6, 03.11.2026: „Auswertungen:
  *  Sommerfest“ for one record); the app label is the list's plural. */
 export const NOUNS: Record<string, { one: string; many: string }> = {
-  "registries": {
-    "one": "Registry",
-    "many": "Registries"
-  },
   "images": {
     "one": "Image",
     "many": "Images"
@@ -48,6 +44,10 @@ export const NOUNS: Record<string, { one: string; many: string }> = {
   "einsaetze": {
     "one": "Einsatz",
     "many": "Einsätze"
+  },
+  "registries": {
+    "one": "Registry",
+    "many": "Registries"
   }
 };
 
@@ -93,11 +93,6 @@ export const FLOW_OWNED: Record<string, Record<string, FlowOwner[]>> = {
         "slug": "einsatz-anlegen"
       }
     ],
-    "sicherheitsstatus": [
-      {
-        "slug": "image-pruefen"
-      }
-    ],
     "status": [
       {
         "slug": "image-pruefen"
@@ -108,6 +103,11 @@ export const FLOW_OWNED: Record<string, Record<string, FlowOwner[]>> = {
       }
     ],
     "bemerkungen": [
+      {
+        "slug": "image-pruefen"
+      }
+    ],
+    "sicherheitsstatus": [
       {
         "slug": "image-pruefen"
       }

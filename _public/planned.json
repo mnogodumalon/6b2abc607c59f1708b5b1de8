@@ -1,4 +1,57 @@
 {
   "version": 1,
-  "pages": []
+  "pages": [
+    {
+      "slug": "image-eintragen",
+      "component": "designed/ImageEintragen",
+      "title": "Image eintragen",
+      "endpoints": [
+        {
+          "entity": "registries",
+          "op": "list",
+          "fields": [
+            "registry_name",
+            "registry_typ",
+            "registry_url"
+          ]
+        },
+        {
+          "entity": "images",
+          "op": "create",
+          "fields": [
+            "tag",
+            "digest",
+            "registry",
+            "groesse_mb",
+            "image_name",
+            "architektur",
+            "basis_image",
+            "bemerkungen",
+            "erstellt_am",
+            "repository_pfad",
+            "exponierte_ports",
+            "verantwortlicher_vorname",
+            "verantwortlicher_nachname"
+          ],
+          "preset_fields": {
+            "status": "aktiv",
+            "sicherheitsstatus": "nicht_geprueft"
+          },
+          "typed": [
+            "tag",
+            "digest",
+            "groesse_mb",
+            "architektur",
+            "basis_image",
+            "bemerkungen",
+            "erstellt_am",
+            "repository_pfad",
+            "exponierte_ports",
+            "verantwortlicher_vorname",
+            "verantwortlicher_nachname"
+          ]
+        }
+      ]
+    }
+  ]
 }

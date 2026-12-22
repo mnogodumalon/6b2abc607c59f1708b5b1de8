@@ -71,7 +71,89 @@ export interface EntryDesign {
 }
 
 /** slug → the design of an ENTRY page. Empty when the plan has no such page. */
-export const ENTRY_DESIGNS: Record<string, EntryDesign> = {};
+export const ENTRY_DESIGNS: Record<string, EntryDesign> = {
+  "image-eintragen": {
+    "head": "plain",
+    "eyebrow": "",
+    "lead": "Trag ein neues Image ein: Name und Tag genügen, den Rest kannst du ergänzen.",
+    "facts": [],
+    "subject": "card",
+    "question": "Welches Image soll erfasst werden?",
+    "fields": [
+      "image_name",
+      "tag",
+      "repository_pfad",
+      "digest",
+      "architektur",
+      "groesse_mb",
+      "basis_image",
+      "exponierte_ports",
+      "erstellt_am",
+      "verantwortlicher_vorname",
+      "verantwortlicher_nachname",
+      "bemerkungen"
+    ],
+    "labels": {
+      "image_name": "Image-Name",
+      "tag": "Tag / Version",
+      "repository_pfad": "Repository-Pfad",
+      "digest": "Image-Digest",
+      "architektur": "Architektur",
+      "groesse_mb": "Größe in MB",
+      "basis_image": "Basis-Image",
+      "exponierte_ports": "Exponierte Ports",
+      "erstellt_am": "Erstellungsdatum",
+      "verantwortlicher_vorname": "Vorname des Verantwortlichen",
+      "verantwortlicher_nachname": "Nachname des Verantwortlichen",
+      "bemerkungen": "Bemerkungen"
+    },
+    "placeholders": {
+      "image_name": "z. B. nginx",
+      "tag": "z. B. 1.27 oder latest",
+      "repository_pfad": "z. B. library/nginx",
+      "digest": "sha256:…",
+      "groesse_mb": "z. B. 142",
+      "basis_image": "z. B. debian:bookworm-slim",
+      "exponierte_ports": "z. B. 80, 443",
+      "bemerkungen": "Was sollte man noch wissen?"
+    },
+    "send": "Image eintragen",
+    "thanks": "Danke, das Image ist eingetragen.",
+    "another": "Weiteres Image eintragen",
+    "code": "hide",
+    "entries": "hidden",
+    "steps": [
+      {
+        "title": "Image",
+        "fields": [
+          "image_name",
+          "tag",
+          "repository_pfad",
+          "digest"
+        ]
+      },
+      {
+        "title": "Technik",
+        "fields": [
+          "architektur",
+          "groesse_mb",
+          "basis_image",
+          "exponierte_ports",
+          "erstellt_am"
+        ]
+      },
+      {
+        "title": "Verantwortlich",
+        "fields": [
+          "verantwortlicher_vorname",
+          "verantwortlicher_nachname",
+          "bemerkungen"
+        ]
+      }
+    ],
+    "review": false
+  }
+};
 
 /** How a page visitors only READ looks (shape `list`: a directory, a map, the dates). Decided by the plan's
  *  design call, held against the page's columns before the code (`page_hooks.list_design`). */
@@ -156,7 +238,50 @@ export interface PageSection {
 }
 
 /** slug → the page's sections, in drawing order. Empty when no page is designed. */
-export const PAGE_SECTIONS: Record<string, PageSection[]> = {};
+export const PAGE_SECTIONS: Record<string, PageSection[]> = {
+  "image-eintragen": [
+    {
+      "type": "pick",
+      "source": "registries"
+    },
+    {
+      "type": "fields",
+      "source": "images",
+      "role": "main",
+      "fields": [
+        "image_name",
+        "tag",
+        "repository_pfad",
+        "digest"
+      ],
+      "step": 1
+    },
+    {
+      "type": "fields",
+      "source": "images",
+      "role": "main",
+      "fields": [
+        "architektur",
+        "groesse_mb",
+        "basis_image",
+        "exponierte_ports",
+        "erstellt_am"
+      ],
+      "step": 2
+    },
+    {
+      "type": "fields",
+      "source": "images",
+      "role": "main",
+      "fields": [
+        "verantwortlicher_vorname",
+        "verantwortlicher_nachname",
+        "bemerkungen"
+      ],
+      "step": 3
+    }
+  ]
+};
 
 /** slug → the page's blocks, in drawing order. */
 const MAIN_BLOCKS: Record<string, DesignBlock[]> = {

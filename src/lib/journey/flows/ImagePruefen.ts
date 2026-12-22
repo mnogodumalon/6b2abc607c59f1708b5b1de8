@@ -1,7 +1,7 @@
 /**
  * useImagePruefenFlow — the plumbing of the flow « Image prüfen und einstufen », generated from the plan.
  *
- * Changes `images`: the record to change is picked (`flow.pick('images')`), the form is prefilled with its values; asks `sicherheitsstatus`, `status`, `bemerkungen`.
+ * Changes `images`: the record to change is picked (`flow.pick('images')`), the form is prefilled with its values; asks `status`, `bemerkungen`, `sicherheitsstatus`.
  * The hook OWNS: the form(s) with exactly these fields and the plan's required
  * ingredients, one record search per picked field (columns and filter from
  * the plan), and the submit plan with its fixed and derived values. A page
@@ -16,14 +16,14 @@
  *   messages  the sentence for an empty required field, per field
  *
  *   const flow = useImagePruefenFlow({
- *     steps: { images: 1, sicherheitsstatus: 2, status: 2, bemerkungen: 2 },
+ *     steps: { images: 1, status: 2, bemerkungen: 2, sicherheitsstatus: 2 },
  *     items: { images: r => ({ id: r.id, title: fieldText(r, 'image_name') }) },
  *   });
  *   <IntentWizardShell forms={flow.forms} draftKey={flow.draftKey} …>
  *     // the record this flow changes: <EntitySelectStep {...flow.picks.images.select} {...flow.pick('images')} />
- *     <Bound form={flow.forms.images} name="sicherheitsstatus" />
  *     <Bound form={flow.forms.images} name="status" />
  *     <Bound form={flow.forms.images} name="bemerkungen" />
+ *     <Bound form={flow.forms.images} name="sicherheitsstatus" />
  *     <StepNav onNext={() => flow.validateStep(n)} />
  *     {!flow.submit.done && <SummaryStep forms={flow.formList} submit={flow.submit} variants={flow.actions} />}
  *     {flow.submit.result && <SuccessStep result={flow.submit.result} forms={flow.formList} submit={flow.submit} undo={flow.undo} />}
@@ -135,10 +135,10 @@ export function useImagePruefenFlow(options: ImagePruefenFlowOptions = {}) {
   const variantRef = useRef<string | null>(null);   // the end action the person chose (PV-14)
   const [imagesTargetId, setImagesTargetId] = useState<string | null>(null);
   const images = useStepForm('images', {
-    fields: ["sicherheitsstatus", "status", "bemerkungen"],
-    steps: only(steps, ["sicherheitsstatus", "status", "bemerkungen"]) as Record<string, number>,
-    initial: only(options.initial as FormValues | undefined, ["sicherheitsstatus", "status", "bemerkungen"]),
-    messages: only(options.messages as Record<string, string> | undefined, ["sicherheitsstatus", "status", "bemerkungen"]),
+    fields: ["status", "bemerkungen", "sicherheitsstatus"],
+    steps: only(steps, ["status", "bemerkungen", "sicherheitsstatus"]) as Record<string, number>,
+    initial: only(options.initial as FormValues | undefined, ["status", "bemerkungen", "sicherheitsstatus"]),
+    messages: only(options.messages as Record<string, string> | undefined, ["status", "bemerkungen", "sicherheitsstatus"]),
   });
   const forms: ImagePruefenForms = { images };
   // the editor of a list is not a record of its own: the review and the success
@@ -211,9 +211,9 @@ export function useImagePruefenFlow(options: ImagePruefenFlowOptions = {}) {
       if (kind === 'bool') return raw === 'true' || raw === '1' || raw === 'ja';
       return raw;
     };
-    { const v = linkedParams.get('sicherheitsstatus'); if (v !== null && isEmptyValue(images.get('sicherheitsstatus'))) (images.set as (k: string, v: unknown) => void)('sicherheitsstatus', coerce(images, 'sicherheitsstatus', v)); }
     { const v = linkedParams.get('status'); if (v !== null && isEmptyValue(images.get('status'))) (images.set as (k: string, v: unknown) => void)('status', coerce(images, 'status', v)); }
     { const v = linkedParams.get('bemerkungen'); if (v !== null && isEmptyValue(images.get('bemerkungen'))) (images.set as (k: string, v: unknown) => void)('bemerkungen', coerce(images, 'bemerkungen', v)); }
+    { const v = linkedParams.get('sicherheitsstatus'); if (v !== null && isEmptyValue(images.get('sicherheitsstatus'))) (images.set as (k: string, v: unknown) => void)('sicherheitsstatus', coerce(images, 'sicherheitsstatus', v)); }
     return () => { on = false; };
     // eslint-disable-next-line react-hooks/exhaustive-deps -- once per link
   }, []);
@@ -226,7 +226,7 @@ export function useImagePruefenFlow(options: ImagePruefenFlowOptions = {}) {
       onSelect: (id: string) => {
         setImagesTargetId(id);
         const rec = picks.images.recordOf(id);
-        if (rec) images.reset({ sicherheitsstatus: fieldLookup(rec, "sicherheitsstatus")?.key, status: fieldLookup(rec, "status")?.key, bemerkungen: fieldText(rec, "bemerkungen"), });
+        if (rec) images.reset({ status: fieldLookup(rec, "status")?.key, bemerkungen: fieldText(rec, "bemerkungen"), sicherheitsstatus: fieldLookup(rec, "sicherheitsstatus")?.key, });
         // survives a reload: in the draft's side data, and as `?record=` in the address (J-8)
         writeJourneyExtra('image-pruefen', 'target:images', id);
         mirrorRecordParam(id);

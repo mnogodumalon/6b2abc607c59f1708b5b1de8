@@ -1,7 +1,7 @@
 /**
  * useImageErfassenFlow — the plumbing of the flow « Image erfassen », generated from the plan.
  *
- * Writes `images`: asks `registry`, `image_name`, `tag`, `repository_pfad`, `digest`, `basis_image`, `architektur`, `groesse_mb`, `exponierte_ports`, `erstellt_am`, `verantwortlicher_vorname`, `verantwortlicher_nachname`, `bemerkungen`; sets `status`, `sicherheitsstatus` itself.
+ * Writes `images`: asks `tag`, `digest`, `registry`, `groesse_mb`, `image_name`, `architektur`, `basis_image`, `bemerkungen`, `erstellt_am`, `repository_pfad`, `exponierte_ports`, `verantwortlicher_vorname`, `verantwortlicher_nachname`; sets `status`, `sicherheitsstatus` itself.
  * The hook OWNS: the form(s) with exactly these fields and the plan's required
  * ingredients, one record search per picked field (columns and filter from
  * the plan), and the submit plan with its fixed and derived values. A page
@@ -16,23 +16,23 @@
  *   messages  the sentence for an empty required field, per field
  *
  *   const flow = useImageErfassenFlow({
- *     steps: { registry: 1, image_name: 2, tag: 2, repository_pfad: 2, digest: 2, basis_image: 2, architektur: 2, groesse_mb: 2, exponierte_ports: 2, erstellt_am: 2, verantwortlicher_vorname: 2, verantwortlicher_nachname: 2, bemerkungen: 2 },
+ *     steps: { registry: 1, tag: 2, digest: 2, groesse_mb: 2, image_name: 2, architektur: 2, basis_image: 2, bemerkungen: 2, erstellt_am: 2, repository_pfad: 2, exponierte_ports: 2, verantwortlicher_vorname: 2, verantwortlicher_nachname: 2 },
  *     items: { registry: r => ({ id: r.id, title: fieldText(r, 'registry_name') }) },
  *   });
  *   <IntentWizardShell forms={flow.forms} draftKey={flow.draftKey} …>
  *     <EntitySelectStep {...flow.picks.registry.select} {...flow.pick('registry')} />
- *     <Bound form={flow.forms.images} name="image_name" />
  *     <Bound form={flow.forms.images} name="tag" />
- *     <Bound form={flow.forms.images} name="repository_pfad" />
  *     <Bound form={flow.forms.images} name="digest" />
- *     <Bound form={flow.forms.images} name="basis_image" />
- *     <Bound form={flow.forms.images} name="architektur" />
  *     <Bound form={flow.forms.images} name="groesse_mb" />
- *     <Bound form={flow.forms.images} name="exponierte_ports" />
+ *     <Bound form={flow.forms.images} name="image_name" />
+ *     <Bound form={flow.forms.images} name="architektur" />
+ *     <Bound form={flow.forms.images} name="basis_image" />
+ *     <Bound form={flow.forms.images} name="bemerkungen" />
  *     <Bound form={flow.forms.images} name="erstellt_am" />
+ *     <Bound form={flow.forms.images} name="repository_pfad" />
+ *     <Bound form={flow.forms.images} name="exponierte_ports" />
  *     <Bound form={flow.forms.images} name="verantwortlicher_vorname" />
  *     <Bound form={flow.forms.images} name="verantwortlicher_nachname" />
- *     <Bound form={flow.forms.images} name="bemerkungen" />
  *     <StepNav onNext={() => flow.validateStep(n)} />
  *     {!flow.submit.done && <SummaryStep forms={flow.formList} submit={flow.submit} />}
  *     {flow.submit.result && <SuccessStep result={flow.submit.result} forms={flow.formList} submit={flow.submit} />}
@@ -117,10 +117,10 @@ function hasValues(form: StepForm): boolean {
 export function useImageErfassenFlow(options: ImageErfassenFlowOptions = {}) {
   const steps = { ...DEFAULT_STEPS, ...(options.steps ?? {}) } as Record<string, number>;
   const images = useStepForm('images', {
-    fields: ["registry", "image_name", "tag", "repository_pfad", "digest", "basis_image", "architektur", "groesse_mb", "exponierte_ports", "erstellt_am", "verantwortlicher_vorname", "verantwortlicher_nachname", "bemerkungen"],
-    steps: only(steps, ["registry", "image_name", "tag", "repository_pfad", "digest", "basis_image", "architektur", "groesse_mb", "exponierte_ports", "erstellt_am", "verantwortlicher_vorname", "verantwortlicher_nachname", "bemerkungen"]) as Record<string, number>,
-    initial: only(options.initial as FormValues | undefined, ["registry", "image_name", "tag", "repository_pfad", "digest", "basis_image", "architektur", "groesse_mb", "exponierte_ports", "erstellt_am", "verantwortlicher_vorname", "verantwortlicher_nachname", "bemerkungen"]),
-    messages: only(options.messages as Record<string, string> | undefined, ["registry", "image_name", "tag", "repository_pfad", "digest", "basis_image", "architektur", "groesse_mb", "exponierte_ports", "erstellt_am", "verantwortlicher_vorname", "verantwortlicher_nachname", "bemerkungen"]),
+    fields: ["tag", "digest", "registry", "groesse_mb", "image_name", "architektur", "basis_image", "bemerkungen", "erstellt_am", "repository_pfad", "exponierte_ports", "verantwortlicher_vorname", "verantwortlicher_nachname"],
+    steps: only(steps, ["tag", "digest", "registry", "groesse_mb", "image_name", "architektur", "basis_image", "bemerkungen", "erstellt_am", "repository_pfad", "exponierte_ports", "verantwortlicher_vorname", "verantwortlicher_nachname"]) as Record<string, number>,
+    initial: only(options.initial as FormValues | undefined, ["tag", "digest", "registry", "groesse_mb", "image_name", "architektur", "basis_image", "bemerkungen", "erstellt_am", "repository_pfad", "exponierte_ports", "verantwortlicher_vorname", "verantwortlicher_nachname"]),
+    messages: only(options.messages as Record<string, string> | undefined, ["tag", "digest", "registry", "groesse_mb", "image_name", "architektur", "basis_image", "bemerkungen", "erstellt_am", "repository_pfad", "exponierte_ports", "verantwortlicher_vorname", "verantwortlicher_nachname"]),
   });
   const forms: ImageErfassenForms = { images };
   // the editor of a list is not a record of its own: the review and the success
@@ -197,18 +197,18 @@ export function useImageErfassenFlow(options: ImageErfassenFlowOptions = {}) {
       if (kind === 'bool') return raw === 'true' || raw === '1' || raw === 'ja';
       return raw;
     };
-    { const v = linkedParams.get('image_name'); if (v !== null && isEmptyValue(images.get('image_name'))) (images.set as (k: string, v: unknown) => void)('image_name', coerce(images, 'image_name', v)); }
     { const v = linkedParams.get('tag'); if (v !== null && isEmptyValue(images.get('tag'))) (images.set as (k: string, v: unknown) => void)('tag', coerce(images, 'tag', v)); }
-    { const v = linkedParams.get('repository_pfad'); if (v !== null && isEmptyValue(images.get('repository_pfad'))) (images.set as (k: string, v: unknown) => void)('repository_pfad', coerce(images, 'repository_pfad', v)); }
     { const v = linkedParams.get('digest'); if (v !== null && isEmptyValue(images.get('digest'))) (images.set as (k: string, v: unknown) => void)('digest', coerce(images, 'digest', v)); }
-    { const v = linkedParams.get('basis_image'); if (v !== null && isEmptyValue(images.get('basis_image'))) (images.set as (k: string, v: unknown) => void)('basis_image', coerce(images, 'basis_image', v)); }
-    { const v = linkedParams.get('architektur'); if (v !== null && isEmptyValue(images.get('architektur'))) (images.set as (k: string, v: unknown) => void)('architektur', coerce(images, 'architektur', v)); }
     { const v = linkedParams.get('groesse_mb'); if (v !== null && isEmptyValue(images.get('groesse_mb'))) (images.set as (k: string, v: unknown) => void)('groesse_mb', coerce(images, 'groesse_mb', v)); }
-    { const v = linkedParams.get('exponierte_ports'); if (v !== null && isEmptyValue(images.get('exponierte_ports'))) (images.set as (k: string, v: unknown) => void)('exponierte_ports', coerce(images, 'exponierte_ports', v)); }
+    { const v = linkedParams.get('image_name'); if (v !== null && isEmptyValue(images.get('image_name'))) (images.set as (k: string, v: unknown) => void)('image_name', coerce(images, 'image_name', v)); }
+    { const v = linkedParams.get('architektur'); if (v !== null && isEmptyValue(images.get('architektur'))) (images.set as (k: string, v: unknown) => void)('architektur', coerce(images, 'architektur', v)); }
+    { const v = linkedParams.get('basis_image'); if (v !== null && isEmptyValue(images.get('basis_image'))) (images.set as (k: string, v: unknown) => void)('basis_image', coerce(images, 'basis_image', v)); }
+    { const v = linkedParams.get('bemerkungen'); if (v !== null && isEmptyValue(images.get('bemerkungen'))) (images.set as (k: string, v: unknown) => void)('bemerkungen', coerce(images, 'bemerkungen', v)); }
     { const v = linkedParams.get('erstellt_am'); if (v !== null && isEmptyValue(images.get('erstellt_am'))) (images.set as (k: string, v: unknown) => void)('erstellt_am', coerce(images, 'erstellt_am', v)); }
+    { const v = linkedParams.get('repository_pfad'); if (v !== null && isEmptyValue(images.get('repository_pfad'))) (images.set as (k: string, v: unknown) => void)('repository_pfad', coerce(images, 'repository_pfad', v)); }
+    { const v = linkedParams.get('exponierte_ports'); if (v !== null && isEmptyValue(images.get('exponierte_ports'))) (images.set as (k: string, v: unknown) => void)('exponierte_ports', coerce(images, 'exponierte_ports', v)); }
     { const v = linkedParams.get('verantwortlicher_vorname'); if (v !== null && isEmptyValue(images.get('verantwortlicher_vorname'))) (images.set as (k: string, v: unknown) => void)('verantwortlicher_vorname', coerce(images, 'verantwortlicher_vorname', v)); }
     { const v = linkedParams.get('verantwortlicher_nachname'); if (v !== null && isEmptyValue(images.get('verantwortlicher_nachname'))) (images.set as (k: string, v: unknown) => void)('verantwortlicher_nachname', coerce(images, 'verantwortlicher_nachname', v)); }
-    { const v = linkedParams.get('bemerkungen'); if (v !== null && isEmptyValue(images.get('bemerkungen'))) (images.set as (k: string, v: unknown) => void)('bemerkungen', coerce(images, 'bemerkungen', v)); }
     {
       const cur = forms.images.get('registry');
       const fromLink = linkedParams.get('registry');
