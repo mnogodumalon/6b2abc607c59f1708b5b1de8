@@ -1,0 +1,32 @@
+{
+  "pages": {
+    "en": {
+      "Alle Images sind geprüft.": "All images are scanned.",
+      "Einsatz anlegen": "Create deployment",
+      "Erfasse deine erste Registry und dein erstes Image, dann siehst du hier, was läuft.": "Add your first registry and image, then you'll see here what's running.",
+      "Fehlgeschlagen": "Failed",
+      "Fehlgeschlagen: {0}.": "Failed: {0}.",
+      "Image erfassen": "Add image",
+      "Image prüfen": "Scan image",
+      "Image öffnen": "Open image",
+      "Images je Registry": "Images by registry",
+      "Images je Status": "Images by status",
+      "Images zu prüfen": "Images to scan",
+      "Laufende Einsätze je Umgebung": "Running deployments by environment",
+      "Mit Schwachstellen": "With vulnerabilities",
+      "Nicht geprüft": "Not scanned",
+      "Noch nicht geprüft": "Not scanned yet",
+      "Prüfen": "Scan",
+      "Schwachstellen": "Vulnerabilities",
+      "Schwachstellen gefunden": "Vulnerabilities found",
+      "Setzen auf: {0}": "Set to: {0}",
+      "Status geändert: {0}": "Status changed: {0}",
+      "Umgebung": "Environment",
+      "Zu prüfen: {0}.": "To scan: {0}.",
+      "ist veraltet, läuft aber noch in einem Einsatz.": "is outdated but still running in a deployment.",
+      "{0} ist veraltet und läuft noch.": "{0} is outdated and still running.",
+      "{0} laufen — alle Images sind geprüft.": "{0} running — all images are scanned."
+    }
+  },
+  "v": 1
+}

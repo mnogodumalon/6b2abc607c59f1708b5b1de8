@@ -1,0 +1,29 @@
+{
+  "entities": {
+    "Registries": {
+      "placeholders_set": 5,
+      "defaults_keys": [],
+      "computed_keys": [],
+      "reason": "Reine Stammdaten ohne numerische Felder, daher keine Formeln und keine sinnvollen Standardwerte."
+    },
+    "Images": {
+      "placeholders_set": 13,
+      "defaults_keys": [
+        "status",
+        "sicherheitsstatus",
+        "erstellt_am"
+      ],
+      "computed_keys": [],
+      "reason": "Keine Formeln, da es nur Stammdaten ohne numerische Berechnungskette oder Datumspaare gibt."
+    },
+    "Einsätze": {
+      "placeholders_set": 8,
+      "defaults_keys": [
+        "deployment_datum",
+        "deployment_status"
+      ],
+      "computed_keys": [],
+      "reason": "Keine Formeln, da es nur ein Datum und keine Mengen- oder Preisfelder gibt, die sich berechnen ließen."
+    }
+  }
+}

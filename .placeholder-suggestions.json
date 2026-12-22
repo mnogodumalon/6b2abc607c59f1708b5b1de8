@@ -1,0 +1,34 @@
+{
+  "RegistriesDialog.tsx": {
+    "registry_name": "z. B. Firmen-Registry",
+    "registry_typ": "z. B. Docker Hub, AWS ECR",
+    "registry_url": "z. B. https://registry.example.com",
+    "benutzername": "z. B. deploy-user",
+    "registry_beschreibung": "Wofür wird sie genutzt?"
+  },
+  "ImagesDialog.tsx": {
+    "image_name": "z. B. nginx-proxy",
+    "repository_pfad": "z. B. library/nginx",
+    "tag": "z. B. 1.25.3",
+    "registry": "Welche Registry?",
+    "digest": "z. B. sha256:3f2a...",
+    "basis_image": "z. B. alpine:3.19",
+    "groesse_mb": "z. B. 142",
+    "exponierte_ports": "z. B. 80, 443",
+    "erstellt_am": "Wann wurde es erstellt?",
+    "letzter_pull": "Wann zuletzt gezogen?",
+    "verantwortlicher_vorname": "z. B. Anna",
+    "verantwortlicher_nachname": "z. B. Müller",
+    "bemerkungen": "Notizen zum Image"
+  },
+  "EinsaetzeDialog.tsx": {
+    "image": "Welches Image?",
+    "servername": "z. B. srv-prod-01",
+    "container_name": "z. B. web-frontend",
+    "port_mapping": "z. B. 8080:80",
+    "deployment_datum": "Wann wurde eingesetzt?",
+    "betreiber_vorname": "z. B. Anna",
+    "betreiber_nachname": "z. B. Müller",
+    "deployment_bemerkungen": "Hinweise zum Einsatz"
+  }
+}

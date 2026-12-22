@@ -1,0 +1,235 @@
+{
+  "version": 1,
+  "language": "de",
+  "understanding": {
+    "summary": "Du bekommst eine App, in der du deine Docker-Images verwaltest. Du erfasst die Registries, aus denen Images stammen, die Images mit Tag, Digest, Architektur, Größe und Sicherheitsstatus sowie die Einsätze, also wo ein Image in welcher Umgebung läuft. Auf der Übersicht siehst du, welche Images veraltet oder noch nicht geprüft sind und was gerade in Produktion läuft.",
+    "outside_users": [],
+    "roles": [
+      "Administrator der Container-Umgebung",
+      "Entwickler / Betreiber"
+    ],
+    "main_tasks": [
+      "Registries pflegen",
+      "Images erfassen und deren Status und Sicherheitsstatus pflegen",
+      "Einsätze eines Images in einer Umgebung festhalten",
+      "Veraltete oder ungeprüfte Images erkennen"
+    ],
+    "platform_roles": [
+      {
+        "persona": "Administrator der Container-Umgebung",
+        "role": "administrator",
+        "apps": [
+          "registries",
+          "images",
+          "einsaetze"
+        ]
+      },
+      {
+        "persona": "Entwickler / Betreiber",
+        "role": "datenverarbeitung",
+        "apps": [
+          "registries",
+          "images",
+          "einsaetze"
+        ]
+      }
+    ],
+    "wish_kind": "plain",
+    "wish_signals": []
+  },
+  "flows": [
+    {
+      "slug": "image-erfassen",
+      "label": {
+        "de": "Image erfassen",
+        "en": "Add image"
+      },
+      "description": "Ein neues Image mit Registry, Tag und Sicherheitsstatus anlegen.",
+      "priority": "must",
+      "writes": [
+        {
+          "entity": "images",
+          "op": "create",
+          "when": "always",
+          "fields": {
+            "registry": "picked",
+            "image_name": "user",
+            "tag": "user",
+            "repository_pfad": "user",
+            "digest": "user",
+            "basis_image": "user",
+            "architektur": "user",
+            "groesse_mb": "user",
+            "exponierte_ports": "user",
+            "erstellt_am": "user",
+            "status": "fixed:aktiv",
+            "sicherheitsstatus": "fixed:nicht_geprueft",
+            "verantwortlicher_vorname": "user",
+            "verantwortlicher_nachname": "user",
+            "bemerkungen": "user"
+          },
+          "multiple": false,
+          "needs": {},
+          "defaults": []
+        }
+      ],
+      "required": [],
+      "brief": "# Flow `image-erfassen` — Image erfassen\nEin neues Image mit Registry, Tag und Sicherheitsstatus anlegen.\n\n## Your hook — import it, never rebuild what it owns\n`import { useImageErfassenFlow } from '@/lib/journey/flows/ImageErfassen';` — generated from the Schreibliste below. It OWNS the form(s), one record search per picked field (columns and filter from the plan) and the submit plan with every fixed and derived value. You compose: `flow.forms.<entity>` for <Bound>/<Field>, `{...flow.picks.<field>.select} {...flow.pick('<field>')}` (or `flow.pickMany` for a multi pick) for <EntitySelectStep>, `flow.validateStep(n)` in StepNav.onNext, `flow.submit` + `flow.formList` for SummaryStep/SuccessStep, `flow.reset()`; what the hook does not own reads through its door `flow.port` — availability `useOccupancy(flow.port, '<entity>', { resource })`, a count `useRecordCount(flow.port, …)` — never import servicePort next to the hook. Options: `steps` (field → step), `items` (how a hit reads, per pick: registry), `initial`, `messages`. The hook's docblock in .lane-context.md shows the exact call. Never import servicePort, useStepForm, useJourneySubmit, useRecordSearch or useDashboardData in this page — check-intents refuses a page that uses the hook and any of them.\n\n## Steps (in this order)\n1. Registry aus der Liste wählen\n2. Image-Name, Tag und Digest eintragen\n3. Architektur, Größe und Verantwortlichen angeben\n\n## Schreibliste — the ONLY writes this flow makes (the gate compares your plan steps with this list)\n- creates `images`:\n    - `registry`: from the record the user picks in this flow\n    - `image_name`: the user enters it (bind it through the layer: form.field/…)\n    - `tag`: the user enters it (bind it through the layer: form.field/…)\n    - `repository_pfad`: the user enters it (bind it through the layer: form.field/…)\n    - `digest`: the user enters it (bind it through the layer: form.field/…)\n    - `basis_image`: the user enters it (bind it through the layer: form.field/…)\n    - `architektur`: the user enters it (bind it through the layer: form.field/…)\n    - `groesse_mb`: the user enters it (bind it through the layer: form.field/…)\n    - `exponierte_ports`: the user enters it (bind it through the layer: form.field/…)\n    - `erstellt_am`: the user enters it (bind it through the layer: form.field/…)\n    - `status`: fixed value `aktiv` — set it in the plan step's values, never ask\n    - `sicherheitsstatus`: fixed value `nicht_geprueft` — set it in the plan step's values, never ask\n    - `verantwortlicher_vorname`: the user enters it (bind it through the layer: form.field/…)\n    - `verantwortlicher_nachname`: the user enters it (bind it through the layer: form.field/…)\n    - `bemerkungen`: the user enters it (bind it through the layer: form.field/…)\n\n## Reads\n- `registries` columns registry_name, registry_typ, registry_url\n\n## Success page\n- shows: `images.image_name`, `images.tag`, `images.status`\n- next flows to offer: `einsatz-anlegen`\n\n## Never write these — another flow or a tool owns them\n- `einsaetze.image` (owner: intent `einsatz-anlegen`)\n- `einsaetze.umgebung` (owner: intent `einsatz-anlegen`)\n- `einsaetze.servername` (owner: intent `einsatz-anlegen`)\n- `einsaetze.container_name` (owner: intent `einsatz-anlegen`)\n- `einsaetze.port_mapping` (owner: intent `einsatz-anlegen`)\n- `einsaetze.deployment_datum` (owner: intent `einsatz-anlegen`)\n- `einsaetze.deployment_status` (owner: intent `einsatz-anlegen`)\n- `einsaetze.betreiber_vorname` (owner: intent `einsatz-anlegen`)\n- `einsaetze.betreiber_nachname` (owner: intent `einsatz-anlegen`)\n- `einsaetze.deployment_bemerkungen` (owner: intent `einsatz-anlegen`)\n- `images.letzter_pull` (owner: intent `einsatz-anlegen`)\n"
+    },
+    {
+      "slug": "einsatz-anlegen",
+      "label": {
+        "de": "Einsatz anlegen",
+        "en": "Create deployment"
+      },
+      "description": "Festhalten, wo ein aktives Image in welcher Umgebung läuft, und den Pull des Images vermerken.",
+      "priority": "must",
+      "writes": [
+        {
+          "entity": "einsaetze",
+          "op": "create",
+          "when": "always",
+          "fields": {
+            "image": "picked",
+            "umgebung": "user",
+            "servername": "user",
+            "container_name": "user",
+            "port_mapping": "user",
+            "deployment_datum": "user",
+            "deployment_status": "fixed:geplant",
+            "betreiber_vorname": "user",
+            "betreiber_nachname": "user",
+            "deployment_bemerkungen": "user"
+          },
+          "multiple": false,
+          "needs": {},
+          "defaults": []
+        },
+        {
+          "entity": "images",
+          "op": "update",
+          "when": "always",
+          "fields": {
+            "letzter_pull": "derived:now"
+          },
+          "multiple": false,
+          "needs": {},
+          "defaults": []
+        }
+      ],
+      "required": [],
+      "brief": "# Flow `einsatz-anlegen` — Einsatz anlegen\nFesthalten, wo ein aktives Image in welcher Umgebung läuft, und den Pull des Images vermerken.\n\n## Your hook — import it, never rebuild what it owns\n`import { useEinsatzAnlegenFlow } from '@/lib/journey/flows/EinsatzAnlegen';` — generated from the Schreibliste below. It OWNS the form(s), one record search per picked field (columns and filter from the plan) and the submit plan with every fixed and derived value. You compose: `flow.forms.<entity>` for <Bound>/<Field>, `{...flow.picks.<field>.select} {...flow.pick('<field>')}` (or `flow.pickMany` for a multi pick) for <EntitySelectStep>, `flow.validateStep(n)` in StepNav.onNext, `flow.submit` + `flow.formList` for SummaryStep/SuccessStep, `flow.reset()`; what the hook does not own reads through its door `flow.port` — availability `useOccupancy(flow.port, '<entity>', { resource })`, a count `useRecordCount(flow.port, …)` — never import servicePort next to the hook. Options: `steps` (field → step), `items` (how a hit reads, per pick: image), `initial`, `messages`. The hook's docblock in .lane-context.md shows the exact call. This flow CHANGES a record of `images`: `{...flow.picks.images.select} {...flow.pick('images')}` picks it, the hook prefills the form with its current values and updates THAT record — never a create step, never a list from useDashboardData. Never import servicePort, useStepForm, useJourneySubmit, useRecordSearch or useDashboardData in this page — check-intents refuses a page that uses the hook and any of them.\n\n## Steps (in this order)\n1. Aktives Image wählen\n2. Umgebung, Server, Container-Name und Port-Mapping eintragen\n3. Zeitpunkt und Verantwortlichen angeben\n\n## Schreibliste — the ONLY writes this flow makes (the gate compares your plan steps with this list)\n- creates `einsaetze`:\n    - `image`: from the record the user picks in this flow\n    - `umgebung`: the user enters it (bind it through the layer: form.field/…)\n    - `servername`: the user enters it (bind it through the layer: form.field/…)\n    - `container_name`: the user enters it (bind it through the layer: form.field/…)\n    - `port_mapping`: the user enters it (bind it through the layer: form.field/…)\n    - `deployment_datum`: the user enters it (bind it through the layer: form.field/…)\n    - `deployment_status`: fixed value `geplant` — set it in the plan step's values, never ask\n    - `betreiber_vorname`: the user enters it (bind it through the layer: form.field/…)\n    - `betreiber_nachname`: the user enters it (bind it through the layer: form.field/…)\n    - `deployment_bemerkungen`: the user enters it (bind it through the layer: form.field/…)\n- updates `images`:\n    - `letzter_pull`: derived: now() — set it in the plan step, never ask\n\n## Reads\n- `images` columns image_name, tag, registry, status\n\n## Success page\n- the review ends with ONE button per way to finish — spread `variants={flow.actions}` onto <SummaryStep>, never write your own confirm buttons: „Als geplant anlegen“ sets deployment_status=geplant; „Anlegen und als läuft markieren“ sets deployment_status=laeuft\n- shows: `einsaetze.container_name`, `einsaetze.umgebung`, `einsaetze.deployment_status`\n\n## Never write these — another flow or a tool owns them\n- `images.registry` (owner: intent `image-erfassen`)\n- `images.image_name` (owner: intent `image-erfassen`)\n- `images.tag` (owner: intent `image-erfassen`)\n- `images.repository_pfad` (owner: intent `image-erfassen`)\n- `images.digest` (owner: intent `image-erfassen`)\n- `images.basis_image` (owner: intent `image-erfassen`)\n- `images.architektur` (owner: intent `image-erfassen`)\n- `images.groesse_mb` (owner: intent `image-erfassen`)\n- `images.exponierte_ports` (owner: intent `image-erfassen`)\n- `images.erstellt_am` (owner: intent `image-erfassen`)\n- `images.status` (owner: intent `image-erfassen`)\n- `images.sicherheitsstatus` (owner: intent `image-erfassen`)\n- `images.verantwortlicher_vorname` (owner: intent `image-erfassen`)\n- `images.verantwortlicher_nachname` (owner: intent `image-erfassen`)\n- `images.bemerkungen` (owner: intent `image-erfassen`)\n"
+    },
+    {
+      "slug": "image-pruefen",
+      "label": {
+        "de": "Image prüfen und einstufen",
+        "en": "Review image"
+      },
+      "description": "Ein Image nach Sicherheitsprüfung einstufen und bei Bedarf als veraltet markieren.",
+      "priority": "nice",
+      "writes": [
+        {
+          "entity": "images",
+          "op": "update",
+          "when": "always",
+          "fields": {
+            "sicherheitsstatus": "user",
+            "status": "user",
+            "bemerkungen": "user"
+          },
+          "multiple": false,
+          "needs": {},
+          "defaults": []
+        }
+      ],
+      "required": [],
+      "brief": "# Flow `image-pruefen` — Image prüfen und einstufen\nEin Image nach Sicherheitsprüfung einstufen und bei Bedarf als veraltet markieren.\n\n## Your hook — import it, never rebuild what it owns\n`import { useImagePruefenFlow } from '@/lib/journey/flows/ImagePruefen';` — generated from the Schreibliste below. It OWNS the form(s), one record search per picked field (columns and filter from the plan) and the submit plan with every fixed and derived value. You compose: `flow.forms.<entity>` for <Bound>/<Field>, `{...flow.picks.<field>.select} {...flow.pick('<field>')}` (or `flow.pickMany` for a multi pick) for <EntitySelectStep>, `flow.validateStep(n)` in StepNav.onNext, `flow.submit` + `flow.formList` for SummaryStep/SuccessStep, `flow.reset()`; what the hook does not own reads through its door `flow.port` — availability `useOccupancy(flow.port, '<entity>', { resource })`, a count `useRecordCount(flow.port, …)` — never import servicePort next to the hook. Options: `steps` (field → step), `items` (how a hit reads, per pick), `initial`, `messages`. The hook's docblock in .lane-context.md shows the exact call. This flow CHANGES a record of `images`: `{...flow.picks.images.select} {...flow.pick('images')}` picks it, the hook prefills the form with its current values and updates THAT record — never a create step, never a list from useDashboardData. Never import servicePort, useStepForm, useJourneySubmit, useRecordSearch or useDashboardData in this page — check-intents refuses a page that uses the hook and any of them.\n\n## Steps (in this order)\n1. Ungeprüftes oder aktives Image wählen\n2. Sicherheitsstatus und Status setzen\n3. Bemerkung ergänzen\n\n## Schreibliste — the ONLY writes this flow makes (the gate compares your plan steps with this list)\n- updates `images`:\n    - `sicherheitsstatus`: the user enters it (bind it through the layer: form.field/…)\n    - `status`: the user enters it (bind it through the layer: form.field/…)\n    - `bemerkungen`: the user enters it (bind it through the layer: form.field/…)\n\n## Reads\n- `images` columns image_name, tag, status, sicherheitsstatus\n\n## Success page\n- the review ends with ONE button per way to finish — spread `variants={flow.actions}` onto <SummaryStep>, never write your own confirm buttons: „Speichern“ sets ; „Speichern und als veraltet markieren“ sets status=veraltet\n- the success page offers the way back — `undo={flow.undo}` on <SuccessStep>: „Prüfung zurücknehmen“ sets sicherheitsstatus=nicht_geprueft, status=aktiv\n- shows: `images.sicherheitsstatus`, `images.status`\n\n## Never write these — another flow or a tool owns them\n- `images.registry` (owner: intent `image-erfassen`)\n- `images.image_name` (owner: intent `image-erfassen`)\n- `images.tag` (owner: intent `image-erfassen`)\n- `images.repository_pfad` (owner: intent `image-erfassen`)\n- `images.digest` (owner: intent `image-erfassen`)\n- `images.basis_image` (owner: intent `image-erfassen`)\n- `images.architektur` (owner: intent `image-erfassen`)\n- `images.groesse_mb` (owner: intent `image-erfassen`)\n- `images.exponierte_ports` (owner: intent `image-erfassen`)\n- `images.erstellt_am` (owner: intent `image-erfassen`)\n- `images.verantwortlicher_vorname` (owner: intent `image-erfassen`)\n- `images.verantwortlicher_nachname` (owner: intent `image-erfassen`)\n- `einsaetze.image` (owner: intent `einsatz-anlegen`)\n- `einsaetze.umgebung` (owner: intent `einsatz-anlegen`)\n- `einsaetze.servername` (owner: intent `einsatz-anlegen`)\n- `einsaetze.container_name` (owner: intent `einsatz-anlegen`)\n- `einsaetze.port_mapping` (owner: intent `einsatz-anlegen`)\n- `einsaetze.deployment_datum` (owner: intent `einsatz-anlegen`)\n- `einsaetze.deployment_status` (owner: intent `einsatz-anlegen`)\n- `einsaetze.betreiber_vorname` (owner: intent `einsatz-anlegen`)\n- `einsaetze.betreiber_nachname` (owner: intent `einsatz-anlegen`)\n- `einsaetze.deployment_bemerkungen` (owner: intent `einsatz-anlegen`)\n- `images.letzter_pull` (owner: intent `einsatz-anlegen`)\n"
+    }
+  ],
+  "public_pages": [],
+  "tools": [
+    {
+      "id": "veraltete-images-markieren",
+      "purpose": "Täglich Images, die seit langer Zeit nicht mehr gepullt wurden, auf veraltet setzen. Angenommen: 180 Tage ohne Pull. Nur Images mit Status aktiv."
+    },
+    {
+      "id": "produktiv-veraltet-mail",
+      "purpose": "Täglich eine Zusammenfassung per E-Mail an den Schlüsselinhaber, wenn Images mit Status veraltet oder Schwachstellen noch in laufenden Einsätzen verwendet werden. Eine Mail pro Lauf, keine Schreibzugriffe."
+    }
+  ],
+  "covered_by_platform": [
+    {
+      "wish": "Images, Registries und Einsätze übersichtlich verwalten, suchen und filtern",
+      "feature": "list_page"
+    },
+    {
+      "wish": "Images suchen und sortieren",
+      "feature": "search_filter"
+    },
+    {
+      "wish": "Einträge anlegen und bearbeiten",
+      "feature": "record_form"
+    },
+    {
+      "wish": "Auswertung der Images je Status oder Registry",
+      "feature": "distribution_view"
+    }
+  ],
+  "ownership": {
+    "images": {
+      "registry": "intent:image-erfassen",
+      "image_name": "intent:image-erfassen",
+      "tag": "intent:image-erfassen",
+      "repository_pfad": "intent:image-erfassen",
+      "digest": "intent:image-erfassen",
+      "basis_image": "intent:image-erfassen",
+      "architektur": "intent:image-erfassen",
+      "groesse_mb": "intent:image-erfassen",
+      "exponierte_ports": "intent:image-erfassen",
+      "erstellt_am": "intent:image-erfassen",
+      "status": "tool:veraltete-images-markieren",
+      "sicherheitsstatus": "intent:image-pruefen",
+      "verantwortlicher_vorname": "intent:image-erfassen",
+      "verantwortlicher_nachname": "intent:image-erfassen",
+      "bemerkungen": "intent:image-pruefen",
+      "letzter_pull": "intent:einsatz-anlegen"
+    },
+    "einsaetze": {
+      "image": "intent:einsatz-anlegen",
+      "umgebung": "intent:einsatz-anlegen",
+      "servername": "intent:einsatz-anlegen",
+      "container_name": "intent:einsatz-anlegen",
+      "port_mapping": "intent:einsatz-anlegen",
+      "deployment_datum": "intent:einsatz-anlegen",
+      "deployment_status": "intent:einsatz-anlegen",
+      "betreiber_vorname": "intent:einsatz-anlegen",
+      "betreiber_nachname": "intent:einsatz-anlegen",
+      "deployment_bemerkungen": "intent:einsatz-anlegen"
+    }
+  },
+  "dashboard": {
+    "focus": [
+      "Anzahl der Images je Status (aktiv, veraltet, archiviert)",
+      "Images mit Sicherheitsstatus Schwachstellen gefunden oder nicht geprüft",
+      "Einsätze, die gerade laufen, je Umgebung",
+      "Fehlgeschlagene Einsätze"
+    ],
+    "hints": [
+      "Veraltete Images, die noch in Einsätzen laufen, hervorheben",
+      "Images je Registry als Verteilung zeigen"
+    ],
+    "views": [],
+    "writes": [
+      {
+        "entity": "einsaetze",
+        "fields": [
+          "deployment_status"
+        ],
+        "how": "inline",
+        "rule": ""
+      }
+    ],
+    "wishes": []
+  }
+}
